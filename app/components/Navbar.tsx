@@ -1,60 +1,109 @@
 'use client';
-
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [theme, setTheme] = useState('light');
+
+  
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+    
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.body.style.backgroundColor = '#0B0F19';
+      document.body.style.color = '#ffffff';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.body.style.backgroundColor = '#ffffff';
+      document.body.style.color = '#000000';
+    }
+  }, []);
+
+  
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.body.style.backgroundColor = '#0B0F19';
+      document.body.style.color = '#ffffff';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.body.style.backgroundColor = '#ffffff';
+      document.body.style.color = '#000000';
+    }
+  };
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#0B0F19]/90 border-b border-cyan-900/20 backdrop-blur-xl text-slate-100">
+    <nav className={`sticky top-0 z-50 transition-colors duration-300 ${theme === 'dark' ? 'bg-[#0B0F19]/90 border-b border-cyan-900/20 text-white' : 'bg-white/90 border-b border-gray-200 text-black'} backdrop-blur-md`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-            <span className="text-xl font-black text-slate-950">E</span>
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-black font-bold text-xl">
+            S
           </div>
-          <span className="text-xl font-extrabold tracking-tight text-white">Engi<span className="text-cyan-400">Hub</span></span>
+          <span className={`text-xl font-black tracking-tight ${theme === 'dark' ? 'text-white' : 'text-black'}`}>StudioSpace</span>
         </Link>
 
         {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-          <Link href="/" className="hover:text-cyan-400 transition">Home</Link>
-          <Link href="/studios" className="hover:text-cyan-400 transition">Explore Labs</Link>
-          <Link href="/my-bookings" className="hover:text-cyan-400 transition">My Bookings</Link>
-          <Link href="/workflow" className="hover:text-cyan-400 transition">How It Works</Link>
-          <Link href="/about" className="hover:text-cyan-400 transition">About Us</Link>
+        <div className={`hidden md:flex items-center gap-8 text-sm font-medium ${theme === 'dark' ? 'text-slate-300' : 'text-gray-700'}`}>
+          <Link href="/" className="hover:text-cyan-400 transition-colors">Home</Link>
+          <Link href="/studios" className="hover:text-cyan-400 transition-colors">Studios</Link>
+          <Link href="/my-bookings" className="hover:text-cyan-400 transition-colors">My Bookings</Link>
+          <Link href="/workflow" className="hover:text-cyan-400 transition-colors">Workflow</Link>
+          <Link href="/about" className="hover:text-cyan-400 transition-colors">About Us</Link>
         </div>
 
-        {/* Auth Buttons */}
+        {/* Auth Buttons & Theme Toggle */}
         <div className="hidden md:flex items-center gap-4">
-          <Link href="/login" className="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white transition">
+          <Link href="/login" className={`px-5 py-2.5 rounded-xl border transition-all ${theme === 'dark' ? 'border-cyan-500/30 text-slate-200 hover:bg-cyan-500/10' : 'border-gray-300 text-gray-800 hover:bg-gray-100'}`}>
             Login
           </Link>
-          <Link href="/register" className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20 transition">
+          <Link href="/register" className="px-5 py-2.5 rounded-xl bg-cyan-500 text-black font-semibold hover:bg-cyan-400 transition-all">
             Register
           </Link>
+          
+          {/* Theme Toggle Button */}
+          <button 
+            onClick={toggleTheme} 
+            className={`px-3 py-2.5 rounded-xl border transition-all flex items-center gap-2 font-medium ${theme === 'dark' ? 'border-gray-600 bg-gray-800 text-white hover:bg-gray-700' : 'border-gray-300 bg-gray-100 text-black hover:bg-gray-200'}`}
+          >
+            {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
-        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-slate-300 hover:text-white">
+        <button onClick={() => setIsOpen(!isOpen)} className={`md:hidden p-2 ${theme === 'dark' ? 'text-slate-200' : 'text-gray-800'}`}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {isOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />}
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
           </svg>
         </button>
-
       </div>
 
+      {/* Mobile Menu dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-[#0B0F19] border-b border-cyan-900/20 px-4 pt-2 pb-6 space-y-3">
-          <Link href="/" className="block py-2 text-slate-300">Home</Link>
-          <Link href="/studios" className="block py-2 text-slate-300">Explore Labs</Link>
-          <Link href="/workflow" className="block py-2 text-slate-300">How It Works</Link>
-          <Link href="/about" className="block py-2 text-slate-300">About Us</Link>
+        <div className={`md:hidden border-b px-4 pt-2 pb-6 space-y-2 ${theme === 'dark' ? 'bg-[#0B0F19] border-cyan-900/20 text-slate-300' : 'bg-white border-gray-200 text-gray-800'}`}>
+          <Link href="/" className="block py-2 hover:text-cyan-400">Home</Link>
+          <Link href="/studios" className="block py-2 hover:text-cyan-400">Studios</Link>
+          <Link href="/my-bookings" className="block py-2 hover:text-cyan-400">My Bookings</Link>
+          <Link href="/workflow" className="block py-2 hover:text-cyan-400">Workflow</Link>
+          <Link href="/about" className="block py-2 hover:text-cyan-400">About Us</Link>
           <div className="pt-4 flex flex-col gap-2">
-            <Link href="/login" className="w-full text-center py-2.5 rounded-xl border border-slate-800 text-slate-300">Login</Link>
-            <Link href="/register" className="w-full text-center py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-semibold">Register</Link>
+            <Link href="/login" className={`w-full text-center py-2.5 rounded-xl border ${theme === 'dark' ? 'border-cyan-500/30 text-slate-200' : 'border-gray-300 text-gray-800'}`}>Login</Link>
+            <Link href="/register" className="w-full text-center py-2.5 rounded-xl bg-cyan-500 text-black font-semibold">Register</Link>
+            
+            <button 
+              onClick={toggleTheme} 
+              className={`w-full py-2.5 rounded-xl border font-medium ${theme === 'dark' ? 'border-gray-600 bg-gray-800 text-white' : 'border-gray-300 bg-gray-100 text-black'}`}
+            >
+              {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
+            </button>
           </div>
         </div>
       )}
