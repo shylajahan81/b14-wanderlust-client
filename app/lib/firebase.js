@@ -1,10 +1,8 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
-// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCg86wUhe38lJzfYQBNusnlSSjV1WBYKidE",
+  apiKey: "AIzaSyCg86wUhe38ljZfQBNusnlsSJv1WBYKidE",
   authDomain: "b14-wanderlust-client.firebaseapp.com",
   projectId: "b14-wanderlust-client",
   storageBucket: "b14-wanderlust-client.firebasestorage.app",
@@ -13,8 +11,7 @@ const firebaseConfig = {
   measurementId: "G-LKSTBP1LGD"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
